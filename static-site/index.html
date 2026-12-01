@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="A simple responsive static website built with HTML, CSS and JavaScript.">
+  <title>Web Designing — Experiment 10</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <a class="course-label" href="#top">WEB DESIGNING <span>·</span> EXPERIMENT 10</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#elements">What I used</a>
+      <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A SMALL STATIC WEBSITE</p>
+        <h1 id="hero-title">Simple, thoughtful, <em>made for the web.</em></h1>
+        <p class="hero-description">A little practice project made with the building blocks of the web. Explore the page, try the button, and see it adapt to your screen.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#about">Explore the page <span aria-hidden="true">↓</span></a>
+          <button class="hello-button" id="hello-button" type="button">Say hello</button>
+        </div>
+        <p class="hello-message" id="hello-message" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hero-art" aria-label="A simple abstract illustration" role="img">
+        <div class="art-sun"></div>
+        <div class="art-window"><span></span><span></span><span></span><span></span></div>
+        <div class="art-hill hill-one"></div>
+        <div class="art-hill hill-two"></div>
+        <div class="art-note note-one">HTML <b>01</b></div>
+        <div class="art-note note-two">CSS <b>02</b></div>
+        <div class="art-spark">✳</div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE ABOUT THIS PAGE</p>
+        <h2 id="about-title">Three pieces, one page.</h2>
+        <p>Each web language has a simple job. Together, they make this page work.</p>
+      </div>
+      <div class="element-grid" id="elements">
+        <article class="element-card">
+          <span class="element-number">01</span>
+          <h3>HTML</h3>
+          <p>Gives the page its structure: headings, sections, links and buttons.</p>
+        </article>
+        <article class="element-card">
+          <span class="element-number">02</span>
+          <h3>CSS</h3>
+          <p>Adds the colors, spacing and responsive layout you see on screen.</p>
+        </article>
+        <article class="element-card">
+          <span class="element-number">03</span>
+          <h3>JavaScript</h3>
+          <p>Responds to your clicks with a greeting and a dark-mode switch.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Web Designing Lab · Experiment 10</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
