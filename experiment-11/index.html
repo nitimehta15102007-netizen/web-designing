@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Loading Demo</title>
+  <link rel="stylesheet" href="/style.min.css">
+  <script src="/script.min.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <p class="label">WEB DESIGNING LAB · EXPERIMENT 11</p>
+    <h1>Photo loading demo</h1>
+    <p class="intro">Choose photos from your device. They stay in this browser and load as you scroll.</p>
+    <section class="upload-panel" aria-label="Choose photos">
+      <label class="upload-button" for="photo-input">Choose photos</label>
+      <input id="photo-input" type="file" accept="image/*" multiple>
+      <p id="status" class="status" role="status" aria-live="polite">No photos selected yet.</p>
+      <div class="gallery-heading"><h2>Your photos</h2><button id="clear-button" type="button" disabled>Clear</button></div>
+    </section>
+    <section id="gallery" class="gallery" aria-label="Photo previews">
+      <p id="empty-state" class="empty-state">Your selected photos will appear here.</p>
+    </section>
+    <p class="note">Lazy loading is enabled for every preview. Minified CSS and JavaScript load from this page.</p>
+  </main>
+  <footer>HTML · CSS · JavaScript</footer>
+</body>
+</html>
