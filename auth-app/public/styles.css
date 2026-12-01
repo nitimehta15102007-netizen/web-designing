@@ -1,0 +1,141 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202b38;
+  background: #f3f6fa;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 50% 0%, #e8f0fb 0, transparent 42%), #f3f6fa;
+}
+
+.page {
+  width: min(100% - 32px, 500px);
+  margin: 0 auto;
+  padding: 64px 0 28px;
+}
+
+.page-heading { margin-bottom: 25px; text-align: center; }
+.page-heading h1 { margin: 0 0 8px; font-size: 29px; font-weight: 700; letter-spacing: -.6px; }
+.page-heading p, .subheading { margin: 0; color: #667085; font-size: 14px; line-height: 1.55; }
+
+.auth-card {
+  padding: 28px;
+  border: 1px solid #dfe5ec;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(31, 45, 61, .07);
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border-radius: 7px;
+  background: #f0f3f7;
+}
+
+.mode { padding: 10px; border: 0; border-radius: 5px; background: transparent; color: #667085; font-size: 14px; font-weight: 600; cursor: pointer; }
+.mode.active { background: #fff; color: #243248; box-shadow: 0 1px 4px #1c2a3b1a; }
+.auth-card h2 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.35px; }
+.auth-card > .subheading { margin-bottom: 22px; }
+
+form { display: flex; flex-direction: column; }
+label { margin: 0 0 7px; color: #344054; font-size: 13px; font-weight: 600; }
+.field-hint { float: right; color: #828c9a; font-size: 12px; font-weight: 400; }
+
+input {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid #cfd6df;
+  border-radius: 6px;
+  outline: none;
+  color: #202b38;
+  font-size: 14px;
+}
+
+input:focus { border-color: #587bb4; box-shadow: 0 0 0 3px #587bb41c; }
+form > input { margin-bottom: 18px; }
+.password-wrap { position: relative; margin-bottom: 2px; }
+.password-wrap input { padding-right: 55px; }
+.show-password { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); padding: 6px; border: 0; background: transparent; color: #536b92; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+.form-message { min-height: 18px; margin: 8px 0 10px; color: #b42318; font-size: 13px; line-height: 1.4; }
+.submit-button { width: 100%; min-height: 43px; border: 0; border-radius: 6px; background: #365f9d; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .16s, transform .16s; }
+.submit-button:hover { transform: translateY(-1px); background: #2b4e83; }
+.submit-button:disabled { opacity: .65; cursor: wait; }
+.secondary-button { margin-top: 22px; }
+
+.profile-topbar { display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 20px; padding: 10px 0 18px; border-bottom: 1px solid #dfe5ec; }
+.account-summary { display: flex; min-width: 0; align-items: center; gap: 12px; }
+.account-mark { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: #eaf5ed; color: #32834b; font-size: 18px; font-weight: 700; }
+.account-details { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.account-details small { color: #7b8796; font-size: 11px; }
+.account-details strong { max-width: 52vw; overflow: hidden; color: #29374a; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.top-logout { min-height: 38px; flex: 0 0 auto; padding: 0 15px; border: 1px solid #d3dbe5; border-radius: 6px; background: #fff; color: #344054; font-size: 13px; font-weight: 600; cursor: pointer; }
+.top-logout:hover { border-color: #b3c0d0; background: #f8fafc; }
+.top-logout:disabled { opacity: .65; cursor: wait; }
+
+.welcome-card { display: flex; width: 100%; max-width: 760px; min-height: 390px; flex-direction: column; align-items: center; justify-content: center; align-self: center; margin: auto; padding: 58px 40px; border: 1px solid #dfe5ec; border-radius: 18px; background: linear-gradient(145deg, #fff 0%, #fff 72%, #f1f6fd 100%); box-shadow: 0 18px 48px rgba(31, 45, 61, .08); text-align: center; }
+.success-icon { display: grid; width: 64px; height: 64px; margin: 0 auto 20px; place-items: center; border: 7px solid #f0f7f1; border-radius: 50%; background: #e2f1e5; color: #32834b; font-size: 28px; font-weight: 700; }
+.success-label { margin: 0 0 10px; color: #448257; font-size: 11px; font-weight: 700; letter-spacing: 1.4px; }
+.welcome-card h2 { margin: 0 0 11px; color: #202b38; font-size: clamp(30px, 5vw, 42px); letter-spacing: -1px; }
+.welcome-copy { max-width: 470px; margin: 0; color: #667085; font-size: 16px; line-height: 1.7; }
+.welcome-divider { display: flex; width: min(100%, 280px); align-items: center; gap: 12px; margin: 27px 0 16px; color: #6f9a78; }
+.welcome-divider span { height: 1px; flex: 1; background: #e1e7e2; }
+.welcome-divider i { font-size: 14px; font-style: normal; }
+.welcome-note { margin: 0; color: #7b8796; font-size: 13px; }
+
+.dashboard { display: grid; width: 100%; max-width: 760px; gap: 18px; align-self: center; margin: auto; }
+.dashboard .welcome-card { min-height: 280px; margin: 0; padding: 34px 32px; }
+.dashboard .success-icon { width: 54px; height: 54px; margin-bottom: 14px; font-size: 24px; }
+.dashboard .welcome-divider { margin: 18px 0 12px; }
+.todo-panel { padding: 25px; border: 1px solid #dfe5ec; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(31, 45, 61, .06); }
+.todo-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+.todo-eyebrow { margin: 0 0 6px; color: #5273a7; font-size: 10px; font-weight: 700; letter-spacing: 1.1px; }
+.todo-heading h2 { margin: 0 0 4px; color: #202b38; font-size: 20px; }
+.todo-subtitle { margin: 0; color: #788395; font-size: 13px; }
+.task-count { flex: 0 0 auto; padding: 6px 10px; border-radius: 99px; background: #eef3fa; color: #526988; font-size: 11px; font-weight: 600; }
+.todo-form { display: flex; flex-direction: row; gap: 9px; }
+.todo-form input { flex: 1; min-width: 0; height: 42px; margin-bottom: 0; }
+.todo-add-button { flex: 0 0 auto; padding: 0 16px; border: 0; border-radius: 6px; background: #365f9d; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.todo-add-button:hover { background: #2b4e83; }
+.todo-add-button:disabled { opacity: .65; cursor: wait; }
+.todo-message { min-height: 16px; margin: 7px 0 0; color: #587348; font-size: 12px; }
+.todo-list { display: grid; gap: 8px; margin: 3px 0 0; padding: 0; list-style: none; }
+.todo-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 10px; border: 1px solid #e5e9ef; border-radius: 7px; background: #fbfcfe; }
+.todo-label { display: flex; min-width: 0; align-items: center; gap: 10px; margin: 0; color: #344054; font-size: 13px; font-weight: 400; cursor: pointer; }
+.todo-label input { width: 16px; height: 16px; flex: 0 0 auto; accent-color: #4d805a; }
+.todo-label span { overflow-wrap: anywhere; }
+.todo-item.is-complete .todo-label span { color: #8993a1; text-decoration: line-through; }
+.todo-remove { flex: 0 0 auto; padding: 5px 7px; border: 0; border-radius: 5px; background: transparent; color: #8a5260; font-size: 11px; cursor: pointer; }
+.todo-remove:hover { background: #fbf0f2; }
+.todo-remove:disabled { opacity: .6; cursor: wait; }
+.todo-empty { padding: 14px 8px; color: #8792a1; font-size: 13px; text-align: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+footer { padding-top: 22px; color: #8a94a3; font-size: 12px; text-align: center; }
+.page.welcome-active { display: flex; width: min(100% - 48px, 1120px); min-height: 100vh; flex-direction: column; justify-content: flex-start; padding-top: 24px; padding-bottom: 24px; }
+.page.welcome-active footer { padding-top: 18px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 480px) {
+  .page { padding-top: 42px; }
+  .auth-card { padding: 22px; }
+  .welcome-card { min-height: 340px; padding: 34px 23px; }
+  .page.welcome-active { width: min(100% - 32px, 1120px); padding-top: 16px; }
+  .profile-topbar { gap: 10px; }
+  .account-details strong { max-width: 55vw; }
+  .dashboard .welcome-card { min-height: 250px; padding: 28px 19px; }
+  .todo-panel { padding: 19px 16px; }
+  .todo-heading { gap: 8px; }
+  .todo-form { gap: 7px; }
+  .todo-add-button { padding: 0 12px; }
+}
