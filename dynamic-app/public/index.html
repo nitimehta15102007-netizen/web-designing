@@ -6,8 +6,8 @@
   <meta name="description" content="A small dynamic feedback website built with Node.js and Express.">
   <meta name="theme-color" content="#f5f6f2">
   <title>Feedback | Web Designing Lab</title>
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/style.min.css">
+  <script src="/assets/app.min.js" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -45,6 +45,10 @@
         <div class="messages-heading"><div><p class="eyebrow">COMMUNITY NOTES</p><h2 id="messages-title">Recent messages</h2></div><span class="count" id="message-count">0</span></div>
         <div id="messages-list" class="messages-list" aria-live="polite"><p class="empty-state">Loading messages…</p></div>
       </section>
+      <figure class="image-card">
+        <img src="/assets/feedback-garden.svg" width="960" height="300" loading="lazy" decoding="async" alt="A calm illustrated garden with a sun, soft hills, and small plants">
+        <figcaption>A little space for shared thoughts.</figcaption>
+      </figure>
       <p class="storage-note">Messages are kept temporarily while the server is running.</p>
     </section>
   </main>
