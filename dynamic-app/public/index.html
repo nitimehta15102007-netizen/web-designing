@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small dynamic feedback website built with Node.js and Express.">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Feedback | Web Designing Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="Feedback page home"><span class="mark">F</span> Feedback</a>
+    <a class="health-link" href="/health" target="_blank" rel="noreferrer"><span class="live-dot"></span> Server status</a>
+  </header>
+
+  <main class="layout">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">WEB DESIGNING LAB · EXPERIMENT 10</p>
+      <h1 id="page-title">A little note<br>goes a long way.</h1>
+      <p class="intro-copy">Share a thought, suggestion, or kind word. Your message will appear below.</p>
+      <div class="decorative-card" aria-hidden="true">
+        <span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span>
+        <span class="art-caption">A space to share</span>
+        <span class="sparkle">✳</span>
+      </div>
+      <p class="tech-note"><span>01</span> A simple dynamic website powered by Node.js and Express.</p>
+    </section>
+
+    <section class="content" aria-label="Feedback form and messages">
+      <form class="form-card" id="feedback-form">
+        <div class="form-heading">
+          <div><p class="eyebrow">YOUR VOICE MATTERS</p><h2>Leave a message</h2></div>
+          <span class="note-icon" aria-hidden="true">↗</span>
+        </div>
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" maxlength="60" placeholder="What should we call you?" autocomplete="name" required>
+        <label for="message">Your message</label>
+        <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Write a few words..." required></textarea>
+        <div class="form-bottom"><span id="form-status" role="status" aria-live="polite"></span><button type="submit" id="submit-button">Send message <span aria-hidden="true">→</span></button></div>
+      </form>
+
+      <section class="messages-section" aria-labelledby="messages-title">
+        <div class="messages-heading"><div><p class="eyebrow">COMMUNITY NOTES</p><h2 id="messages-title">Recent messages</h2></div><span class="count" id="message-count">0</span></div>
+        <div id="messages-list" class="messages-list" aria-live="polite"><p class="empty-state">Loading messages…</p></div>
+      </section>
+      <p class="storage-note">Messages are kept temporarily while the server is running.</p>
+    </section>
+  </main>
+  <footer><span>Made for a web designing assignment</span><a href="#page-title">Back to top ↑</a></footer>
+</body>
+</html>

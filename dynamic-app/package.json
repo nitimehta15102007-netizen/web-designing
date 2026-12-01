@@ -1,0 +1,16 @@
+{
+  "name": "experiment-10-dynamic-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small Express feedback website for a web design lab assignment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
