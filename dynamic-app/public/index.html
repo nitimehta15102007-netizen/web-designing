@@ -6,8 +6,72 @@
   <meta name="description" content="A small dynamic feedback website built with Node.js and Express.">
   <meta name="theme-color" content="#f5f6f2">
   <title>Feedback | Web Designing Lab</title>
-  <link rel="stylesheet" href="/assets/style.min.css">
-  <script src="/assets/app.min.js" defer></script>
+  <style>
+:root{font-family:'DM Sans',Arial,sans-serif;color:#24342d;background:#f5f6f2;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#24342d;--muted:#718078;--green:#536f5a;--line:#e3e8df;--paper:#fff;--coral:#df896f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-width:320px;background:radial-gradient(ellipse at 9% 6%,#e8eee4 0,transparent 29%),#f5f6f2}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+.topbar{height:82px;padding:0 clamp(22px,7vw,104px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7eae3;background:rgba(255,255,255,.58)}
+.wordmark{font-family:Manrope,sans-serif;font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-.5px}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px 12px 12px 4px;background:var(--green);color:white;font-size:18px}
+.health-link{font-size:13px;font-weight:600;color:#65736a;display:flex;align-items:center;gap:8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#7da37c;box-shadow:0 0 0 4px #e7efe4}
+.layout{max-width:1160px;padding:78px 30px 90px;margin:0 auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(50px,9vw,130px);align-items:start}
+.intro{padding-top:17px}
+.eyebrow{margin:0 0 15px;color:#778970;font-size:10px;line-height:1.5;font-weight:700;letter-spacing:2px}
+h1,h2,p{margin-top:0}
+h1,h2{font-family:Manrope,Arial,sans-serif;color:var(--ink)}
+h1{font-size:clamp(43px,5.4vw,66px);line-height:1.08;letter-spacing:-4px;margin-bottom:20px;font-weight:700}
+.intro-copy{max-width:390px;font-size:16px;line-height:1.8;color:var(--muted)}
+.decorative-card{position:relative;margin-top:36px;height:210px;overflow:hidden;border-radius:22px;background:#e3eadc}
+.sun{position:absolute;right:73px;top:35px;width:86px;height:86px;background:#f1c5a0;border-radius:50%}
+.hill{position:absolute;bottom:-45px;width:125%;height:115px;border-radius:50%}
+.hill-back{left:-25px;background:#bdceb8;transform:rotate(-8deg)}
+.hill-front{right:-45px;bottom:-78px;background:#9eb79d;transform:rotate(8deg)}
+.art-caption{position:absolute;left:22px;top:20px;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:#637c63;font-weight:700}
+.sparkle{position:absolute;right:28px;top:18px;color:var(--coral);font-size:23px}
+.tech-note{font-size:12px;line-height:1.7;color:#748078;margin-top:23px;display:flex;align-items:center;gap:12px}
+.tech-note span{color:var(--coral);font-size:10px;font-weight:700;letter-spacing:1px}
+.content{min-width:0}
+.form-card{background:var(--paper);padding:29px;border:1px solid #e7e9e3;border-radius:18px;box-shadow:0 12px 36px rgba(49,68,53,.06)}
+.form-heading,.messages-heading{display:flex;justify-content:space-between;align-items:center}
+.form-heading .eyebrow,.messages-heading .eyebrow{margin-bottom:7px}
+h2{font-size:22px;letter-spacing:-.8px;margin-bottom:22px}
+.note-icon{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;color:#607b60;background:#eef2e9;font-size:19px;margin-bottom:18px}
+label{display:block;margin:16px 0 7px;font-size:12px;font-weight:700;color:#44534a}
+input,textarea{width:100%;border:1px solid #dfe5dc;border-radius:9px;background:#fcfdfa;padding:12px 13px;color:var(--ink);outline:none;font-size:13px;transition:border-color .18s,box-shadow .18s}
+input::placeholder,textarea::placeholder{color:#9aa49b}
+input:focus,textarea:focus{border-color:#82977c;box-shadow:0 0 0 3px #82977c22}
+textarea{resize:vertical;min-height:100px}
+.form-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;min-height:43px}
+#form-status{font-size:12px;color:var(--green)}
+#form-status.error{color:#b44d40}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:12px 16px;cursor:pointer;transition:background .18s,transform .18s}
+button:hover{background:#415b47;transform:translateY(-1px)}
+button:disabled{opacity:.65;cursor:wait;transform:none}
+button span{margin-left:10px;font-size:16px}
+.messages-section{margin-top:35px}
+.messages-heading h2{margin-bottom:0}
+.count{border:1px solid var(--line);border-radius:20px;padding:5px 10px;color:#6a7a6d;font-size:11px;font-weight:700}
+.messages-list{display:grid;gap:10px;margin-top:16px}
+.message-card{background:rgba(255,255,255,.75);border:1px solid #e6eae2;border-radius:12px;padding:15px 17px}
+.message-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}
+.message-name{font-size:12px;font-weight:700;color:#405447}
+.message-date{font-size:10px;color:#98a198}
+.message-text{margin:0;color:#68756d;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.empty-state{padding:18px;border:1px dashed #d8dfd4;border-radius:12px;text-align:center;color:#8a958b;font-size:12px}
+.image-card{margin:20px 0 0;overflow:hidden;border:1px solid #e6eae2;border-radius:13px;background:#e7eddf}
+.image-card img{display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover}
+.image-card figcaption{padding:10px 14px;color:#718078;font-size:10px}
+.storage-note{margin:13px 0 0;color:#98a198;font-size:10px;line-height:1.6}
+footer{max-width:1160px;margin:0 auto;padding:21px 30px 30px;border-top:1px solid #e4e8e1;display:flex;justify-content:space-between;color:#88948b;font-size:11px}
+footer a{color:#607b60;font-weight:600}
+@media(max-width:760px){.topbar{height:68px}.layout{padding:43px 22px 56px;grid-template-columns:1fr;gap:35px}.intro{padding-top:0}h1{letter-spacing:-2.5px}.decorative-card{height:155px;margin-top:24px}.tech-note{margin-top:15px}.form-card{padding:22px}.messages-section{margin-top:30px}footer{padding:18px 22px 25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+  </style>
 </head>
 <body>
   <header class="topbar">
@@ -46,12 +110,97 @@
         <div id="messages-list" class="messages-list" aria-live="polite"><p class="empty-state">Loading messages…</p></div>
       </section>
       <figure class="image-card">
-        <img src="/assets/feedback-garden.svg" width="960" height="300" loading="lazy" decoding="async" alt="A calm illustrated garden with a sun, soft hills, and small plants">
+        <svg role="img" aria-label="A calm illustrated garden with a sun, soft hills, and small plants" xmlns="http://www.w3.org/2000/svg" width="960" height="300" style="display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover" viewBox="0 0 960 300" fill="none"><rect width="960" height="300" style="display:block;width:100%;height:auto;aspect-ratio:16/5;object-fit:cover" fill="#E7EDDF"/><circle cx="766" cy="91" r="56" fill="#F1C6A2"/><path d="M0 221C166 172 287 237 438 209C605 177 740 157 960 209V300H0V221Z" fill="#C2D0B9"/><path d="M0 250C160 201 316 227 452 247C632 273 791 204 960 222V300H0V250Z" fill="#9FB79A"/><path d="M132 217V153C132 122 157 97 188 97C219 97 244 122 244 153V231M710 219V153C710 122 735 97 766 97C797 97 822 122 822 153V231" stroke="#FBFAF4" stroke-width="17" stroke-linecap="round"/><path d="M188 106V222M142 164H235M766 106V222M720 164H813" stroke="#B7C7B3" stroke-width="5"/><g fill="#728E6E"><path d="M353 230c-8-33-5-54 8-72 7 20 9 40 3 64 16-25 32-35 54-36-11 19-27 32-51 41 25-9 44-7 63 6-20 10-42 11-69 5-4 15-7 31-8 48h-12c3-19 7-39 12-56Z"/><path d="M522 240c-7-27-4-45 7-59 6 17 7 33 2 52 13-20 27-29 46-30-10 16-23 27-43 35 21-7 38-6 54 5-18 9-36 10-59 5-4 13-6 27-7 42h-10c2-16 5-34 10-50Z"/></g><path d="M342 258h91l-11 35h-69l-11-35ZM513 262h76l-9 31h-58l-9-31Z" fill="#C88668"/><path d="M75 66h151" stroke="#72876D" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/><circle cx="277" cy="68" r="4" fill="#DC8B70"/><circle cx="300" cy="68" r="4" fill="#DC8B70"/><circle cx="323" cy="68" r="4" fill="#DC8B70"/></svg>
         <figcaption>A little space for shared thoughts.</figcaption>
       </figure>
       <p class="storage-note">Messages are kept temporarily while the server is running.</p>
     </section>
   </main>
   <footer><span>Made for a web designing assignment</span><a href="#page-title">Back to top ↑</a></footer>
+  <script>
+const feedbackForm = document.querySelector('#feedback-form');
+const formStatus = document.querySelector('#form-status');
+const submitButton = document.querySelector('#submit-button');
+const messagesList = document.querySelector('#messages-list');
+const messageCount = document.querySelector('#message-count');
+
+function showEmpty(message) {
+  const empty = document.createElement('p');
+  empty.className = 'empty-state';
+  empty.textContent = message;
+  messagesList.replaceChildren(empty);
+}
+
+function renderMessages(items) {
+  messageCount.textContent = String(items.length);
+  if (items.length === 0) {
+    showEmpty('No messages yet. Yours can be the first!');
+    return;
+  }
+
+  const cards = items.map((item) => {
+    const card = document.createElement('article');
+    card.className = 'message-card';
+    const meta = document.createElement('div');
+    meta.className = 'message-meta';
+    const name = document.createElement('span');
+    name.className = 'message-name';
+    name.textContent = item.name;
+    const date = document.createElement('time');
+    date.className = 'message-date';
+    date.dateTime = item.createdAt;
+    date.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(item.createdAt));
+    const body = document.createElement('p');
+    body.className = 'message-text';
+    body.textContent = item.message;
+    meta.append(name, date);
+    card.append(meta, body);
+    return card;
+  });
+  messagesList.replaceChildren(...cards);
+}
+
+async function loadMessages() {
+  try {
+    const response = await fetch('/api/feedback');
+    if (!response.ok) throw new Error('Could not load messages.');
+    const data = await response.json();
+    renderMessages(data.feedback);
+  } catch {
+    showEmpty('Could not load messages. Please refresh the page.');
+  }
+}
+
+feedbackForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  formStatus.textContent = '';
+  formStatus.classList.remove('error');
+  submitButton.disabled = true;
+  submitButton.firstChild.textContent = 'Sending… ';
+
+  const formData = new FormData(feedbackForm);
+  try {
+    const response = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: formData.get('name'), message: formData.get('message') })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.message || 'Could not send your message.');
+    formStatus.textContent = data.message;
+    feedbackForm.reset();
+    await loadMessages();
+  } catch (error) {
+    formStatus.textContent = error.message || 'Could not contact the server. Please try again.';
+    formStatus.classList.add('error');
+  } finally {
+    submitButton.disabled = false;
+    submitButton.firstChild.textContent = 'Send message ';
+  }
+});
+
+loadMessages();
+
+  </script>
 </body>
 </html>

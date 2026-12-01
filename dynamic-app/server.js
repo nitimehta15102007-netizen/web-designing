@@ -10,7 +10,6 @@ app.use(express.json({ limit: '10kb' }));
 
 app.use((req, res, next) => {
   if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
-  else if (req.path.startsWith('/assets/')) res.setHeader('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
   else if (req.path === '/' || req.path.endsWith('.html')) res.setHeader('Cache-Control', 'no-cache');
   next();
 });
